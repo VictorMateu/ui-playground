@@ -4,22 +4,17 @@
 
 Una colección de interfaces hechas con React y TypeScript. Cada página tiene su propio lenguaje visual y una carpeta donde puedes seguir cómo está construida, desde la composición hasta el último detalle de una animación.
 
-![Portada de UI Playground con una escultura azul en 3D detrás del título y controles de rotación](docs/home.png)
+![Atardecer sobre un lago entre montañas en UI Playground](docs/home.png)
 
 ## Explora la portada
 
-La primera pieza es [Home](src/pages/home/). Arrastra la escultura para girarla o enfócala con Tab y usa las flechas del teclado. Los botones inferiores recorren tres formas de la misma escena. El botón **Index** abre la lista de páginas, que irá creciendo con el proyecto.
+En [Home](src/pages/home/), usa las flechas para alternar entre Afterglow, Moonrise y First Light. **Index** abre el listado de interfaces y **Sound** controla el sonido ambiental. Algunos navegadores requieren una interacción antes de reproducirlo.
 
-Si quieres entender cómo se dibuja la pieza, empieza por aquí.
+- [landscape.ts](src/pages/home/landscape.ts) dibuja las montañas, el cielo y los reflejos con Canvas 2D.
+- [Landscape.tsx](src/pages/home/components/Landscape.tsx) prepara las capas de cada escena y coordina el recorrido del sol. Con movimiento reducido, el cambio es inmediato.
+- [Sound.tsx](src/pages/home/components/Sound.tsx) genera el ambiente con osciladores de Web Audio.
 
-| Pregunta | Dónde mirar |
-| --- | --- |
-| ¿Cómo se construye el volumen? | [vertex.glsl](src/pages/home/shaders/vertex.glsl) traza una curva y genera una superficie alrededor de ella. |
-| ¿De dónde salen los reflejos? | [fragment.glsl](src/pages/home/shaders/fragment.glsl) calcula el tono azul y simula paneles de luz sobre la superficie. |
-| ¿Cómo responde al arrastre? | [Sculpture.tsx](src/pages/home/components/Sculpture.tsx) conecta el puntero y el teclado con WebGL 2 y gestiona el ciclo de animación. |
-| ¿Cómo se coordinan los controles y la escena? | [index.tsx](src/pages/home/index.tsx) mantiene el estado de la portada y lo pasa a sus componentes. |
-
-Con la preferencia de movimiento reducido, la escena arranca en pausa. Si el navegador no admite WebGL 2, puedes recorrer las tres formas como imágenes estáticas.
+La [portada 3D original](src/archive/sculpture/) se conserva como referencia fuera del enrutador.
 
 ## Ejecutar en local
 
@@ -56,11 +51,10 @@ src/
         ├── components/
         │   ├── Header.tsx
         │   ├── PageIndex.tsx
-        │   ├── Controls.tsx
+        │   ├── Sound.tsx
         │   ├── Arrow.tsx
-        │   └── Sculpture.tsx
-        ├── shaders/
-        └── assets/
+        │   └── Landscape.tsx
+        └── landscape.ts
 ~~~
 
 - Escribe todos los textos de la web en inglés, incluidos los títulos, las etiquetas accesibles y los textos alternativos. Mantén sincronizadas las dos versiones del README.
