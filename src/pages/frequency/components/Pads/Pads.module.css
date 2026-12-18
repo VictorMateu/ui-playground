@@ -1,0 +1,179 @@
+.matrix > span,
+.matrix strong {
+  font:
+    600 11px 'Courier New',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.track i {
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle at 35% 25%, #ffd383, #ff5900 48%, #de3600);
+  border-radius: 50%;
+  box-shadow:
+    0 0 7px #ff5b0090,
+    0 1px 1px white,
+    inset 0 1px 1px #aa3900;
+}
+.matrix {
+  margin: 2.7cqw 0 3cqw;
+  padding: 2.1cqw 0 3cqw;
+  border-block: 1px solid #96968f80;
+  display: grid;
+  grid-template-columns: 11% repeat(16, minmax(0, 1fr));
+  column-gap: 0.72cqw;
+  row-gap: 1cqw;
+  align-items: center;
+}
+.matrix > span {
+  text-align: center;
+  color: #71726c;
+  position: relative;
+}
+.matrix > span[data-current='true'] {
+  color: #e44808;
+}
+.matrix > span[data-current='true']:before {
+  content: '';
+  position: absolute;
+  inset: -6px 20% auto;
+  height: 3px;
+  background: var(--orange);
+}
+.matrix .track {
+  height: 100%;
+  justify-content: flex-start;
+  font-weight: 600;
+  font-size: clamp(11px, 1.4cqw, 15px);
+  gap: 0.65cqw;
+  margin-right: 1.2cqw;
+}
+.track i {
+  margin-left: auto;
+  width: 6px;
+  height: 6px;
+}
+.track[aria-pressed='true'] {
+  opacity: 0.5;
+}
+.track[aria-pressed='true'] i {
+  background: #777;
+  box-shadow: none;
+}
+.matrix .pad {
+  --top: #faf9f2;
+  --base: #deddd6;
+  --lip: #afafa8;
+  background: linear-gradient(140deg, var(--top), var(--base));
+  box-shadow:
+    inset 1px 1px 1px #ffffff90,
+    inset -1px -1px 2px #0001,
+    0 2px 0 var(--lip),
+    0 3px 0 #4c4a43,
+    0 0 0 1px #76756e,
+    0 3px 0 1px #797872,
+    1px 5px 4px #211f193b;
+  border-radius: clamp(4px, 0.75cqw, 9px);
+  position: relative;
+}
+.matrix .pad {
+  height: clamp(26px, 3.65cqw, 37px);
+}
+.matrix .pad[data-alt='true'] {
+  --top: #cccfc9;
+  --base: #b7b9b5;
+  --lip: #878884;
+}
+.matrix .pad[aria-pressed='true'] {
+  --top: #ff7436;
+  --base: #ff4a08;
+  --lip: #c93800;
+  color: #241e19;
+  box-shadow:
+    inset 1px 1px 2px #ffbb81,
+    inset -1px -1px 2px #cc430a44,
+    0 2px 0 var(--lip),
+    0 3px 0 #833013,
+    0 0 0 1px #aa4a21,
+    0 3px 0 1px #913f1a,
+    1px 5px 5px #40251544;
+}
+.pad:after {
+  content: '';
+  width: 30%;
+  height: 3px;
+  background: #0001;
+  border-radius: 4px;
+}
+.pad[aria-pressed='true']:after {
+  background: #ffe5a7;
+  box-shadow: 0 0 6px #ffff9a;
+}
+.pad[data-muted='true'] {
+  filter: grayscale(0.85);
+  opacity: 0.68;
+}
+.pad[data-current='true']:after {
+  background: #fff;
+  box-shadow: 0 0 6px white;
+}
+.pad[data-current='true'] {
+  outline: 2px solid #ff732b;
+  outline-offset: 1px;
+}
+.matrix .pad:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 1px 1px 4px #0003,
+    0 0 0 1px #555;
+}
+@media (max-width: 850px) {
+  .track i {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .matrix .track svg {
+    display: none;
+  }
+  .matrix {
+    margin: 15px 0;
+    padding: 16px 0 20px;
+    grid-template-columns: 45px repeat(16, minmax(0, 1fr));
+    gap: 10px 4px;
+  }
+  .matrix > span {
+    font-size: 0;
+    letter-spacing: 0;
+  }
+  .matrix > span:after {
+    content: '';
+    display: block;
+    height: 4px;
+    margin: auto;
+    width: 4px;
+    background: #777;
+    border-radius: 4px;
+  }
+  .matrix > span:nth-child(4n + 2):after {
+    width: 100%;
+  }
+  .matrix > span[data-current='true']:after {
+    background: var(--orange);
+  }
+  .matrix .track,
+  .matrix strong {
+    font-size: 10px;
+  }
+  .matrix .pad {
+    height: 32px;
+    border-radius: 4px;
+  }
+}
+@media (min-width: 851px) and (max-height: 930px) {
+  .matrix {
+    margin: 2.2cqw 0 2.5cqw;
+    padding: 1.75cqw 0 2.6cqw;
+  }
+}
