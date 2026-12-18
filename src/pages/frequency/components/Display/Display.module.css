@@ -1,0 +1,68 @@
+.display > div {
+  display: flex;
+  align-items: center;
+}
+.display > div {
+  justify-content: space-between;
+}
+.display {
+  font:
+    600 11px 'Courier New',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.display {
+  color: #ffa54c;
+  background:
+    linear-gradient(150deg, #ffffff12, transparent 50%),
+    repeating-linear-gradient(#0000 0 2px, #0002 2px 3px), #1b1916;
+  border-radius: 14px;
+  box-shadow:
+    0 2px 2px #fff,
+    0 -1px 2px #0007,
+    inset 0 0 0 3px #34332e,
+    inset 0 0 0 5px #111,
+    inset 0 3px 12px 5px #0009;
+  padding: 2cqw 2.3cqw;
+  text-shadow: 0 0 7px #ff7b2244;
+  font-weight: 400;
+  font-size: clamp(10px, 1.15cqw, 13px);
+}
+.display strong {
+  font-size: clamp(14px, 1.77cqw, 20px);
+  letter-spacing: 0.01em;
+}
+.display b {
+  font-size: 2cqw;
+}
+.display small {
+  font-size: 1.2cqw;
+}
+.display canvas {
+  width: 100%;
+  height: 6cqw;
+  display: block;
+  margin: 1.1cqw 0;
+  background:
+    linear-gradient(#ffab4a1a 1px, transparent 1px),
+    linear-gradient(90deg, #ffab4a1a 1px, transparent 1px);
+  background-size: 5% 25%;
+  filter: drop-shadow(0 0 3px #ff811b66);
+}
+@media (max-width: 700px) {
+  .display {
+    padding: 16px 18px;
+    font-size: 10px;
+  }
+  .display b {
+    font-size: 16px;
+  }
+  .display small {
+    font-size: 10px;
+  }
+  .display canvas {
+    height: 44px;
+    margin: 9px 0;
+  }
+}

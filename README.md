@@ -1,36 +1,37 @@
-# UI Playground
+<div align="center">
 
 **English** · [Español](README.es.md)
 
-A collection of interfaces built with React and TypeScript. Each page has its own visual identity and a self-contained folder where you can trace a design from the layout down to the math behind an animation.
+# UI Playground
 
-![Sunset over a mountain lake on the UI Playground home page](docs/home.png)
+**An interactive collection of interfaces built with React and TypeScript.**
 
-## Explore the home page
+[Open the playground](https://ui-playground-delta-six.vercel.app/) · [Explore the source](src/pages/) · [Run locally](#run-locally)
 
-On [Home](src/pages/home/), use the arrows to switch between Afterglow, Moonrise and First Light. **Index** opens the page list and **Sound** toggles the ambient audio. Some browsers require an interaction before playback starts.
+</div>
 
-- [landscape.ts](src/pages/home/landscape.ts) draws the mountains, sky and reflections with Canvas 2D.
-- [Landscape.tsx](src/pages/home/components/Landscape.tsx) prepares the scene layers and animates the sun's path. With reduced motion enabled, scenes change instantly.
-- [Sound.tsx](src/pages/home/components/Sound.tsx) generates the ambience with Web Audio oscillators.
+[![A glowing sunset over a mountain lake. Open UI Playground.](docs/home.png)](https://ui-playground-delta-six.vercel.app/)
 
-The [original 3D home page](src/archive/sculpture/) is archived for reference outside the router.
+## From interaction to implementation
 
-## Forma · 3D sculpture studio
+What makes a dial feel physical? How does light move across a surface? How do you keep a beat steady while the screen is busy?
 
-[Open Forma](https://ui-playground-delta-six.vercel.app/forma) in a browser with WebGL 2. Choose Trefoil, Ripple or Infinity. Drag to rotate the sculpture, or focus it with Tab and use the arrow keys. Try five materials, adjust rib depth and thickness, or turn on **Auto spin**.
+UI Playground explores these questions through working interfaces. Each page has its own visual language, controls and implementation. Open **Index** in the [live site](https://ui-playground-delta-six.vercel.app/), pick a design and try it. Then follow its URL to the matching folder in [`src/pages/`](src/pages/).
 
-![Forma showing a ribbed orange trefoil with material, rib depth and thickness controls](docs/forma.png)
+## How to read the code
 
-**Export** offers a transparent PNG and an STL model in the current orientation. The STL contains geometry only. Import it in millimetres for a longest dimension of 100 mm. Check orientation and supports in your slicer before printing.
+| Start with | What to look for |
+| --- | --- |
+| [Page registry](src/routes.ts) | How URLs map to designs and when each page loads. |
+| `index.tsx` inside a page | How the components fit together and where state lives. |
+| Components and CSS Modules | How layout, materials, motion and input work together. |
+| Page-specific hooks and modules | How browser APIs such as Canvas, WebGL and Web Audio handle graphics, timing and sound. |
 
-- [mesh.ts](src/pages/forma/mesh.ts) uses WebGL 2 transform feedback to cache geometry on the GPU. Rotating the sculpture or switching materials reuses the same vertices.
-- [Viewer.tsx](src/pages/forma/components/Viewer.tsx) handles rotation and inertia without re-rendering the React component on every frame.
-- [stl.worker.ts](src/pages/forma/stl.worker.ts) encodes the binary STL on a separate thread.
+The project uses **React, TypeScript, Vite and React Router**. Each design keeps its components, styles, assets and logic in its own folder. Pages share a router and can evolve independently.
 
 ## Run locally
 
-You'll need Git, Node.js and npm. The project has been tested with Node.js 24. It runs on Vite without a backend, API keys or environment variables.
+Use Node.js 24 and npm. No backend, API keys or environment variables are needed.
 
 ~~~sh
 git clone https://github.com/VictorMateu/ui-playground.git
@@ -39,68 +40,11 @@ npm ci
 npm run dev
 ~~~
 
-Open the URL Vite prints in your terminal. The page updates as you save changes.
+Open the local URL printed by Vite. Run `npm run lint` to check the code, `npm run build` to type-check and build, and `npm run preview` to serve the production build locally.
 
-| Command | What it does |
-| --- | --- |
-| `npm run lint` | Checks the code with Oxlint. |
-| `npm run build` | Checks TypeScript types and builds the app into `dist/`. |
-| `npm run preview` | Serves the latest production build locally. |
+## Add a design
 
-## One folder per interface
-
-[App.tsx](src/App.tsx) connects React Router to the [page registry](src/routes.ts). Each page manages its own layout, interactions and assets.
-
-~~~text
-src/
-├── App.tsx
-├── main.tsx
-├── routes.ts
-├── archive/sculpture/
-└── pages/
-    ├── forma/
-    │   ├── components/
-    │   ├── shaders/
-    │   ├── forma.module.css
-    │   ├── index.tsx
-    │   ├── mesh.ts
-    │   ├── model.ts
-    │   └── stl.worker.ts
-    └── home/
-        ├── index.tsx
-        ├── home.module.css
-        ├── components/
-        │   ├── Header.tsx
-        │   ├── PageIndex.tsx
-        │   ├── Sound.tsx
-        │   ├── Arrow.tsx
-        │   └── Landscape.tsx
-        └── landscape.ts
-~~~
-
-- Write all website copy in English, including page titles, accessible labels and image descriptions. Keep both versions of the README in sync.
-- Name the folder and URL after the design. Keep components, styles and assets inside that folder. Avoid imports from other pages.
-- Use `index.tsx` to compose the page and coordinate state. Give components with distinct responsibilities their own files in `components/`.
-- Scope styles with CSS Modules. Add folders such as `hooks/` or `shaders/` as needed.
-- When the page unmounts, release graphics resources, cancel animations, clear timers and remove subscriptions.
-
-## Add a page
-
-For a design called *Cyberpunk*, create `src/pages/cyberpunk/index.tsx` and export the page component as the default export. Keep its components and styles inside `cyberpunk/`.
-
-In [src/routes.ts](src/routes.ts), append an entry to the existing array. Keep the `PageRoute` type and any existing entries.
-
-~~~tsx
-export const routes: PageRoute[] = [
-  { path: '/forma', title: 'Forma', Page: lazy(() => import('./pages/forma')) },
-  {
-    path: '/cyberpunk',
-    title: 'Cyberpunk',
-    Page: lazy(() => import('./pages/cyberpunk')),
-  },
-]
-~~~
-
-The registry powers both the home page index and the router. The browser loads the new page's code when someone visits it.
-
-Before submitting changes, open the page from the index and directly by URL. Check mobile and desktop layouts, keyboard navigation and reduced motion. Run `npm run lint` and `npm run build`. For visual changes, include a screenshot or a short recording in your pull request.
+1. Create `src/pages/<design-name>/index.tsx` and export the page component as the default export.
+2. Keep the implementation inside that folder. Split components by responsibility, scope styles with CSS Modules and release resources when the page unmounts.
+3. Add a path, title and lazy import to [`src/routes.ts`](src/routes.ts). The home page index reads from the same registry.
+4. Write interface copy and accessible labels in English. Test direct navigation, keyboard controls, reduced motion and mobile layouts. Include a screenshot or short recording with visual changes.

@@ -7,5 +7,10 @@ type PageRoute = {
 }
 
 export const routes: PageRoute[] = [
+  {
+    path: '/frequency',
+    title: 'Frequency',
+    Page: lazy(() => import('./pages/frequency')),
+  },
   { path: '/forma', title: 'Forma', Page: lazy(() => import('./pages/forma')) },
 ]

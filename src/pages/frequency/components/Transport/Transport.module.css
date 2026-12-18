@@ -1,0 +1,37 @@
+﻿.transport .play {
+  --top: #ff7436;
+  --base: #ff4a08;
+  --lip: #c93800;
+  color: #241e19;
+  box-shadow:
+    inset 1px 1px 2px #ffbb81,
+    inset -1px -1px 2px #cc430a44,
+    0 2px 0 var(--lip),
+    0 3px 0 #833013,
+    0 0 0 1px #aa4a21,
+    0 3px 0 1px #913f1a,
+    1px 5px 5px #40251544;
+}
+.transport .play {
+  width: 12cqw;
+}
+.transport i {
+  width: 14px;
+  height: 14px;
+  background: #2c2d2a;
+  border-radius: 2px;
+}
+div.tools {
+  padding-left: 2.8cqw;
+  border-left: 1px solid #999a93;
+}
+@media (max-width: 700px) {
+  div.tools {
+    padding: 0;
+    border: none;
+    justify-content: end;
+  }
+  .transport .play {
+    width: 20cqw;
+  }
+}
