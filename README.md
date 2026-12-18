@@ -16,6 +16,18 @@ On [Home](src/pages/home/), use the arrows to switch between Afterglow, Moonrise
 
 The [original 3D home page](src/archive/sculpture/) is archived for reference outside the router.
 
+## Forma · 3D sculpture studio
+
+[Open Forma](https://ui-playground-delta-six.vercel.app/forma) in a browser with WebGL 2. Choose Trefoil, Ripple or Infinity. Drag to rotate the sculpture, or focus it with Tab and use the arrow keys. Try five materials, adjust rib depth and thickness, or turn on **Auto spin**.
+
+![Forma showing a ribbed orange trefoil with material, rib depth and thickness controls](docs/forma.png)
+
+**Export** offers a transparent PNG and an STL model in the current orientation. The STL contains geometry only. Import it in millimetres for a longest dimension of 100 mm. Check orientation and supports in your slicer before printing.
+
+- [mesh.ts](src/pages/forma/mesh.ts) uses WebGL 2 transform feedback to cache geometry on the GPU. Rotating the sculpture or switching materials reuses the same vertices.
+- [Viewer.tsx](src/pages/forma/components/Viewer.tsx) handles rotation and inertia without re-rendering the React component on every frame.
+- [stl.worker.ts](src/pages/forma/stl.worker.ts) encodes the binary STL on a separate thread.
+
 ## Run locally
 
 You'll need Git, Node.js and npm. The project has been tested with Node.js 24. It runs on Vite without a backend, API keys or environment variables.
@@ -44,7 +56,16 @@ src/
 ├── App.tsx
 ├── main.tsx
 ├── routes.ts
+├── archive/sculpture/
 └── pages/
+    ├── forma/
+    │   ├── components/
+    │   ├── shaders/
+    │   ├── forma.module.css
+    │   ├── index.tsx
+    │   ├── mesh.ts
+    │   ├── model.ts
+    │   └── stl.worker.ts
     └── home/
         ├── index.tsx
         ├── home.module.css
@@ -67,14 +88,11 @@ src/
 
 For a design called *Cyberpunk*, create `src/pages/cyberpunk/index.tsx` and export the page component as the default export. Keep its components and styles inside `cyberpunk/`.
 
-In [src/routes.ts](src/routes.ts), import `lazy` from React and append an entry to the existing array. Keep the `PageRoute` type and any existing entries.
+In [src/routes.ts](src/routes.ts), append an entry to the existing array. Keep the `PageRoute` type and any existing entries.
 
 ~~~tsx
-import { lazy } from 'react'
-
-// …
-
 export const routes: PageRoute[] = [
+  { path: '/forma', title: 'Forma', Page: lazy(() => import('./pages/forma')) },
   {
     path: '/cyberpunk',
     title: 'Cyberpunk',

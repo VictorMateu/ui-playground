@@ -16,6 +16,18 @@ En [Home](src/pages/home/), usa las flechas para alternar entre Afterglow, Moonr
 
 La [portada 3D original](src/archive/sculpture/) se conserva como referencia fuera del enrutador.
 
+## Forma · Estudio de escultura 3D
+
+[Abre Forma](https://ui-playground-delta-six.vercel.app/forma) en un navegador con WebGL 2. Elige Trefoil, Ripple o Infinity. Arrastra la pieza para girarla o enfócala con Tab y usa las flechas del teclado. Prueba los cinco materiales, ajusta el relieve y el grosor o activa **Auto spin**.
+
+![Forma con un nudo naranja de superficie acanalada y controles de material, relieve y grosor](docs/forma.png)
+
+**Export** ofrece una imagen PNG con fondo transparente y un modelo STL con la orientación actual. El STL solo contiene geometría. Al importarlo en milímetros, su dimensión mayor mide 100 mm. Revisa la orientación y los soportes en tu laminador antes de imprimir.
+
+- [mesh.ts](src/pages/forma/mesh.ts) usa *transform feedback* de WebGL 2 para guardar la geometría en la GPU. Al girar la pieza o cambiar de material, reutiliza los mismos vértices.
+- [Viewer.tsx](src/pages/forma/components/Viewer.tsx) controla la rotación y la inercia sin renderizar el componente de React en cada fotograma.
+- [stl.worker.ts](src/pages/forma/stl.worker.ts) genera el archivo STL binario en un hilo independiente.
+
 ## Ejecutar en local
 
 Necesitas Git, Node.js y npm. El proyecto se ha probado con Node.js 24. Funciona con Vite y no requiere backend, claves ni variables de entorno.
@@ -44,7 +56,16 @@ src/
 ├── App.tsx
 ├── main.tsx
 ├── routes.ts
+├── archive/sculpture/
 └── pages/
+    ├── forma/
+    │   ├── components/
+    │   ├── shaders/
+    │   ├── forma.module.css
+    │   ├── index.tsx
+    │   ├── mesh.ts
+    │   ├── model.ts
+    │   └── stl.worker.ts
     └── home/
         ├── index.tsx
         ├── home.module.css
@@ -67,14 +88,11 @@ src/
 
 Por ejemplo, para crear una interfaz llamada *Cyberpunk*, crea `src/pages/cyberpunk/index.tsx` y exporta el componente principal por defecto. Añade sus componentes y estilos dentro de `cyberpunk/`.
 
-En [src/routes.ts](src/routes.ts), importa `lazy` de React y añade una entrada al array existente. Conserva el tipo `PageRoute` y las demás entradas.
+En [src/routes.ts](src/routes.ts), añade una entrada al array existente. Conserva el tipo `PageRoute` y las demás entradas.
 
 ~~~tsx
-import { lazy } from 'react'
-
-// …
-
 export const routes: PageRoute[] = [
+  { path: '/forma', title: 'Forma', Page: lazy(() => import('./pages/forma')) },
   {
     path: '/cyberpunk',
     title: 'Cyberpunk',
