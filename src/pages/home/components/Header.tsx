@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import s from '../home.module.css'
 
-const clock = new Intl.DateTimeFormat('es-ES', {
+const clock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Madrid',
   timeStyle: 'medium',
 })
@@ -40,7 +40,7 @@ export default function Header({ openIndex }: { openIndex: () => void }) {
       </div>
       <Clock />
       <button className={s.menu} onClick={openIndex}>
-        Índice <span className={s.grid} />
+        Index <span className={s.grid} />
       </button>
     </header>
   )

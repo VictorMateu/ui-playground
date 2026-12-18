@@ -118,7 +118,7 @@ export default function Sculpture({
       ref={canvas}
       tabIndex={0}
       className={styles.art}
-      aria-label="Escultura 3D. Arrastra o usa las flechas para girar."
+      aria-label="3D sculpture. Drag or use the arrow keys to rotate."
     />
   )
 }

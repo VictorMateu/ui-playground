@@ -1,27 +1,29 @@
-﻿# UI Playground
+# UI Playground
 
-Una colección de interfaces hechas con React y TypeScript. Cada página tiene su propio lenguaje visual y una carpeta donde puedes seguir cómo está construida, desde la composición hasta el último detalle de una animación.
+**English** · [Español](README.es.md)
 
-![Portada de UI Playground con una escultura azul en 3D detrás del título y controles de rotación](docs/home.png)
+A collection of interfaces built with React and TypeScript. Each page has its own visual identity and a self-contained folder where you can trace a design from the layout down to the math behind an animation.
 
-## Explora la portada
+![UI Playground home page with a glossy blue 3D sculpture behind the title and rotation controls below](docs/home.png)
 
-La primera pieza es [Home](src/pages/home/). Arrastra la escultura para girarla o enfócala con Tab y usa las flechas del teclado. Los botones inferiores recorren tres formas de la misma escena. **Índice** abrirá la lista de páginas a medida que se añadan al proyecto.
+## Explore the home page
 
-Si quieres entender cómo se dibuja la pieza, empieza por aquí.
+Start with [Home](src/pages/home/). Drag the sculpture to rotate it, or press Tab to focus it and use the arrow keys. The two buttons in the lower left cycle through three shapes in the same scene. **Index** opens the list of pages, which will grow as new designs are added.
 
-| Pregunta | Dónde mirar |
+Here are four places to start reading the code.
+
+| What are you curious about? | Where to look |
 | --- | --- |
-| ¿Cómo se construye el volumen? | [vertex.glsl](src/pages/home/shaders/vertex.glsl) traza una curva y genera una superficie alrededor de ella. |
-| ¿De dónde salen los reflejos? | [fragment.glsl](src/pages/home/shaders/fragment.glsl) calcula el tono azul y simula paneles de luz sobre la superficie. |
-| ¿Cómo responde al arrastre? | [Sculpture.tsx](src/pages/home/components/Sculpture.tsx) conecta el puntero y el teclado con WebGL 2 y gestiona el ciclo de animación. |
-| ¿Cómo se coordinan los controles y la escena? | [index.tsx](src/pages/home/index.tsx) mantiene el estado de la portada y lo pasa a sus componentes. |
+| How does a curve become a solid shape? | [vertex.glsl](src/pages/home/shaders/vertex.glsl) builds a surface around a parametric curve. |
+| Where do the reflections come from? | [fragment.glsl](src/pages/home/shaders/fragment.glsl) shades the surface blue and simulates reflections from studio lights. |
+| How does the sculpture respond to dragging? | [Sculpture.tsx](src/pages/home/components/Sculpture.tsx) connects pointer and keyboard input to WebGL 2 and runs the animation loop. |
+| How do the controls and the scene stay in sync? | [index.tsx](src/pages/home/index.tsx) owns the page state and passes it to the components. |
 
-Con la preferencia de movimiento reducido, la escena arranca en pausa. Si el navegador no admite WebGL 2, puedes recorrer las tres formas como imágenes estáticas.
+The scene starts paused when you prefer reduced motion. If WebGL 2 is unavailable, you can still browse all three shapes as static images.
 
-## Ejecutar en local
+## Run locally
 
-Necesitas Git, Node.js y npm. El proyecto se ha probado con Node.js 24. Funciona con Vite y no requiere backend, claves ni variables de entorno.
+You'll need Git, Node.js and npm. The project has been tested with Node.js 24. It runs on Vite without a backend, API keys or environment variables.
 
 ~~~sh
 git clone https://github.com/VictorMateu/ui-playground.git
@@ -30,17 +32,17 @@ npm ci
 npm run dev
 ~~~
 
-Abre la URL que imprime Vite en la terminal. Los cambios se reflejan al guardar.
+Open the URL Vite prints in your terminal. The page updates as you save changes.
 
-| Comando | Función |
+| Command | What it does |
 | --- | --- |
-| `npm run lint` | Revisa el código con Oxlint. |
-| `npm run build` | Comprueba los tipos con TypeScript y genera la aplicación en `dist/`. |
-| `npm run preview` | Sirve la última compilación para revisarla en local. |
+| `npm run lint` | Checks the code with Oxlint. |
+| `npm run build` | Checks TypeScript types and builds the app into `dist/`. |
+| `npm run preview` | Serves the latest production build locally. |
 
-## Una carpeta por interfaz
+## One folder per interface
 
-[App.tsx](src/App.tsx) conecta React Router con el [registro de páginas](src/routes.ts). Cada interfaz se encarga de su propia presentación, interacción y recursos.
+[App.tsx](src/App.tsx) connects React Router to the [page registry](src/routes.ts). Each page manages its own layout, interactions and assets.
 
 ~~~text
 src/
@@ -61,16 +63,17 @@ src/
         └── assets/
 ~~~
 
-- Usa el nombre del diseño para la carpeta y la URL. Mantén los componentes, estilos y recursos dentro de esa carpeta, sin importar archivos de otras páginas.
-- Reserva `index.tsx` para componer la página y coordinar el estado. Separa las piezas con responsabilidades propias en `components/`.
-- Usa CSS Modules para acotar los estilos. Añade carpetas como `hooks/` o `shaders/` cuando la interfaz las necesite.
-- Al desmontar la página, libera los recursos gráficos y cancela las animaciones, los temporizadores y las suscripciones.
+- Write all website copy in English, including page titles, accessible labels and image descriptions. Keep both versions of the README in sync.
+- Name the folder and URL after the design. Keep components, styles and assets inside that folder. Avoid imports from other pages.
+- Use `index.tsx` to compose the page and coordinate state. Give components with distinct responsibilities their own files in `components/`.
+- Scope styles with CSS Modules. Add folders such as `hooks/` or `shaders/` as needed.
+- When the page unmounts, release graphics resources, cancel animations, clear timers and remove subscriptions.
 
-## Añadir una página
+## Add a page
 
-Por ejemplo, para crear una interfaz llamada *Cyberpunk*, crea `src/pages/cyberpunk/index.tsx` y exporta el componente principal por defecto. Añade sus componentes y estilos dentro de `cyberpunk/`.
+For a design called *Cyberpunk*, create `src/pages/cyberpunk/index.tsx` and export the page component as the default export. Keep its components and styles inside `cyberpunk/`.
 
-En [src/routes.ts](src/routes.ts), importa `lazy` de React y añade una entrada al array existente. Conserva el tipo `PageRoute` y las demás entradas.
+In [src/routes.ts](src/routes.ts), import `lazy` from React and append an entry to the existing array. Keep the `PageRoute` type and any existing entries.
 
 ~~~tsx
 import { lazy } from 'react'
@@ -86,6 +89,6 @@ export const routes: PageRoute[] = [
 ]
 ~~~
 
-El registro alimenta tanto el índice de la portada como el enrutador. El navegador carga el código de la nueva página al visitarla.
+The registry powers both the home page index and the router. The browser loads the new page's code when someone visits it.
 
-Antes de enviar cambios, abre la ruta desde el índice y directamente por URL. Comprueba el diseño en móvil y escritorio, la navegación con teclado y el movimiento reducido. Ejecuta `npm run lint` y `npm run build`. Si cambias la presentación o el movimiento, incluye una captura o una grabación breve en la pull request.
+Before submitting changes, open the page from the index and directly by URL. Check mobile and desktop layouts, keyboard navigation and reduced motion. Run `npm run lint` and `npm run build`. For visual changes, include a screenshot or a short recording in your pull request.

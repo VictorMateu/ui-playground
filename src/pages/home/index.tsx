@@ -32,7 +32,7 @@ export default function Home() {
             onUnavailable={setInteractive}
           />
         ) : (
-          <img className={s.art} src={forms[shape]} alt="Escultura azul" />
+          <img className={s.art} src={forms[shape]} alt="Blue sculpture" />
         )}
         <h1>Playground</h1>
       </section>

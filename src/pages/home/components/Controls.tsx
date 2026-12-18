@@ -21,10 +21,10 @@ export default function Controls({
   return (
     <footer>
       <div className={s.controls}>
-        <button aria-label="Forma anterior" onClick={() => onStep(-1)}>
+        <button aria-label="Previous shape" onClick={() => onStep(-1)}>
           <Arrow />
         </button>
-        <button aria-label="Forma siguiente" onClick={() => onStep(1)}>
+        <button aria-label="Next shape" onClick={() => onStep(1)}>
           <Arrow />
         </button>
         <span aria-live="polite">
@@ -46,12 +46,12 @@ export default function Controls({
             <path d="M7 16C-3 13 1 6 13 6s16 7 6 10c-3 1-7 1-10 1m4-4-4 4 4 4" />
             <circle cx="13" cy="10" r="2" fill="currentColor" />
           </svg>
-          Arrastra para girar
+          Drag to rotate
         </span>
       )}
       {interactive && (
         <button className={s.motion} onClick={() => onToggle()}>
-          {paused ? 'Reproducir' : 'Pausar'}
+          {paused ? 'Play' : 'Pause'}
           <svg
             width="16"
             height="16"

@@ -12,7 +12,7 @@ export default function PageIndex({
   return (
     <dialog
       ref={dialogRef}
-      aria-label="Índice de interfaces"
+      aria-label="Page index"
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close()
       }}
@@ -20,10 +20,10 @@ export default function PageIndex({
       <div className={s.panel}>
         <header>
           <h2>
-            Índice <sup>({routes.length})</sup>
+            Index <sup>({routes.length})</sup>
           </h2>
           <button
-            aria-label="Cerrar índice"
+            aria-label="Close index"
             onClick={() => dialogRef.current?.close()}
           >
             ×
@@ -37,7 +37,7 @@ export default function PageIndex({
             </Link>
           ))}
         </nav>
-        {!routes.length && <p>La primera interfaz aparecerá aquí.</p>}
+        {!routes.length && <p>The first page will appear here.</p>}
       </div>
     </dialog>
   )
