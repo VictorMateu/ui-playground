@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import { lazy, type ComponentType } from 'react'
 
 type PageRoute = {
   path: string
@@ -6,4 +6,6 @@ type PageRoute = {
   Page: ComponentType
 }
 
-export const routes: PageRoute[] = []
+export const routes: PageRoute[] = [
+  { path: '/forma', title: 'Forma', Page: lazy(() => import('./pages/forma')) },
+]
