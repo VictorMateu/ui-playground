@@ -4,22 +4,17 @@
 
 A collection of interfaces built with React and TypeScript. Each page has its own visual identity and a self-contained folder where you can trace a design from the layout down to the math behind an animation.
 
-![UI Playground home page with a glossy blue 3D sculpture behind the title and rotation controls below](docs/home.png)
+![Sunset over a mountain lake on the UI Playground home page](docs/home.png)
 
 ## Explore the home page
 
-Start with [Home](src/pages/home/). Drag the sculpture to rotate it, or press Tab to focus it and use the arrow keys. The two buttons in the lower left cycle through three shapes in the same scene. **Index** opens the list of pages, which will grow as new designs are added.
+On [Home](src/pages/home/), use the arrows to switch between Afterglow, Moonrise and First Light. **Index** opens the page list and **Sound** toggles the ambient audio. Some browsers require an interaction before playback starts.
 
-Here are four places to start reading the code.
+- [landscape.ts](src/pages/home/landscape.ts) draws the mountains, sky and reflections with Canvas 2D.
+- [Landscape.tsx](src/pages/home/components/Landscape.tsx) prepares the scene layers and animates the sun's path. With reduced motion enabled, scenes change instantly.
+- [Sound.tsx](src/pages/home/components/Sound.tsx) generates the ambience with Web Audio oscillators.
 
-| What are you curious about? | Where to look |
-| --- | --- |
-| How does a curve become a solid shape? | [vertex.glsl](src/pages/home/shaders/vertex.glsl) builds a surface around a parametric curve. |
-| Where do the reflections come from? | [fragment.glsl](src/pages/home/shaders/fragment.glsl) shades the surface blue and simulates reflections from studio lights. |
-| How does the sculpture respond to dragging? | [Sculpture.tsx](src/pages/home/components/Sculpture.tsx) connects pointer and keyboard input to WebGL 2 and runs the animation loop. |
-| How do the controls and the scene stay in sync? | [index.tsx](src/pages/home/index.tsx) owns the page state and passes it to the components. |
-
-The scene starts paused when you prefer reduced motion. If WebGL 2 is unavailable, you can still browse all three shapes as static images.
+The [original 3D home page](src/archive/sculpture/) is archived for reference outside the router.
 
 ## Run locally
 
@@ -56,11 +51,10 @@ src/
         ├── components/
         │   ├── Header.tsx
         │   ├── PageIndex.tsx
-        │   ├── Controls.tsx
+        │   ├── Sound.tsx
         │   ├── Arrow.tsx
-        │   └── Sculpture.tsx
-        ├── shaders/
-        └── assets/
+        │   └── Landscape.tsx
+        └── landscape.ts
 ~~~
 
 - Write all website copy in English, including page titles, accessible labels and image descriptions. Keep both versions of the README in sync.

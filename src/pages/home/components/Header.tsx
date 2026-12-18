@@ -1,46 +1,34 @@
-import { useState, useEffect } from 'react'
-import s from '../home.module.css'
-
-const clock = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Madrid',
-  timeStyle: 'medium',
-})
-function Clock() {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000)
-    return () => clearInterval(id)
-  }, [])
-  return <span className={s.clock}>Madrid, ES &nbsp; {clock.format(now)}</span>
-}
+﻿import s from '../home.module.css'
 
 export default function Header({ openIndex }: { openIndex: () => void }) {
   return (
-    <header>
+    <header className={s.header}>
       <div className={s.brand}>
-        <svg
-          width="42"
-          height="34"
-          viewBox="0 0 42 34"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          {[0, 10, 20].map((x) => (
-            <ellipse
-              key={x}
-              cx={11 + x}
-              cy="17"
-              rx="6.8"
-              ry="17.5"
-              transform={`rotate(27 ${11 + x} 17)`}
+        <svg width="36" height="36" viewBox="-20 -20 40 40" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <path
+              key={i}
+              d="M0 -5V-19"
+              transform={`rotate(${i * 30})`}
+              stroke="currentColor"
+              strokeWidth="3.7"
             />
           ))}
         </svg>
         UI Playground
       </div>
-      <Clock />
+      <a
+        href="https://github.com/VictorMateu/ui-playground"
+        target="_blank"
+        rel="noreferrer"
+      >
+        GitHub ↗
+      </a>
       <button className={s.menu} onClick={openIndex}>
-        Index <span className={s.grid} />
+        Index{' '}
+        <svg width="18" height="12" aria-hidden="true">
+          <path d="M0 3h18M0 9h18" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
       </button>
     </header>
   )
