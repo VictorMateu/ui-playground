@@ -1,0 +1,128 @@
+﻿.panel {
+  pointer-events: auto;
+  font: 14px Arial;
+  max-width: 440px;
+  margin-bottom: 20px;
+  animation: open 0.52s ease-out;
+}
+.compare,
+.measure div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c9d0dc;
+}
+.compare {
+  justify-content: space-between;
+  border-block: 1px solid #ffffff36;
+  padding: 10px 0;
+}
+
+.measure {
+  margin-top: clamp(12px, 2.4vh, 30px);
+}
+.measure svg {
+  width: 17px;
+  color: var(--accent);
+}
+.measure strong {
+  margin-left: auto;
+  color: var(--accent);
+  font: 14px monospace;
+}
+.measure b {
+  font-size: clamp(23px, 3.8vh, 44px);
+  color: white;
+  letter-spacing: -0.05em;
+  font-weight: 400;
+}
+.measure div:nth-child(2) {
+  align-items: baseline;
+  margin: 5px 0 9px;
+}
+.measure .bars {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 3px;
+}
+.bars i {
+  height: 3px;
+  min-width: 2px;
+  background: var(--accent);
+  transition: width 0.6s ease;
+  border-radius: 4px;
+  transform-origin: left;
+  animation: grow 0.8s ease-out;
+}
+.bars i + i {
+  height: 2px;
+  background: #a5b1c3;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .panel {
+    margin: 0 auto 13px;
+    font-size: 12px;
+  }
+  .compare {
+    padding: 5px 0;
+  }
+
+  .measure {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 5px;
+  }
+  .measure strong {
+    font-size: 11px;
+    margin-left: 0;
+  }
+  .measure svg {
+    display: none;
+  }
+  .measure b {
+    font-size: 17px;
+  }
+  .measure div:nth-child(2) {
+    margin: 0;
+    font-size: 10px;
+    gap: 4px;
+  }
+  .measure .bars {
+    grid-column: 1/-1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .bars i {
+    animation: none;
+    transition: none;
+  }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 4/5) and (max-height: 720px) {
+  .panel {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .measure {
+    margin-top: 10px;
+  }
+  .compare {
+    padding: 5px 0;
+  }
+  .measure div:nth-child(2) {
+    margin: 3px 0 6px;
+  }
+}
