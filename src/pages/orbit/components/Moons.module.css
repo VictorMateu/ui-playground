@@ -1,0 +1,239 @@
+﻿.dialog {
+  width: min(920px, 94vw);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid #ffffff36;
+  border-radius: 26px;
+  color: white;
+  background: #080e18;
+}
+.dialog::backdrop {
+  background: #010309cb;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  height: min(690px, 88dvh);
+}
+.dialog .close {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  border: 1px solid #ffffff40;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font: 24px Arial;
+  z-index: 1;
+}
+.dialog .close:hover {
+  background: #ffffff24;
+}
+.scene,
+.catalog {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+.scene {
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--accent) 23%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(#0508109e, #040812cf),
+    url('../assets/2k_stars_milky_way.jpg') center/cover;
+}
+.scene header span {
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+.scene h2 {
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  margin: 8px 0;
+}
+.orbits {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.orbits svg {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  color: var(--accent);
+}
+.planet {
+  position: absolute;
+  width: min(34cqw, 34cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset -5cqh -2cqh 7cqh #01030bf5,
+    inset 1px 2px 6px #fff9,
+    0 0 32px #0009;
+}
+.planet[data-ring='true'] {
+  transform: rotate(-25deg);
+}
+.planet[data-ring='true']:after {
+  content: '';
+  position: absolute;
+  inset: 33% -38%;
+  border: 1.8cqh solid #cfb793bb;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+.caption {
+  margin: 12px 0;
+  min-height: 64px;
+  color: #c4cbd7;
+  font-size: 13px;
+}
+.caption strong {
+  display: block;
+  color: var(--accent);
+  font-size: 27px;
+  font-weight: 400;
+  margin-bottom: 6px;
+  letter-spacing: -0.04em;
+}
+.scene small,
+.catalog a {
+  font-size: 12px;
+  color: #aab8ca;
+}
+.catalog {
+  border-left: 1px solid #ffffff20;
+  gap: 18px;
+}
+.catalog h3 {
+  margin: 0;
+  font: 20px Arial;
+  letter-spacing: -0.03em;
+}
+.catalog input {
+  background: #ffffff08;
+  border: 1px solid #ffffff36;
+  padding: 13px 15px;
+  border-radius: 13px;
+  color: white;
+  width: 100%;
+  font-size: 16px;
+}
+.catalog input::placeholder {
+  color: #a7b3c4;
+  font-size: 14px;
+}
+.list {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff30 transparent;
+  flex: 1;
+}
+.list button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 15px 12px;
+  gap: 13px;
+  border-radius: 12px;
+}
+.list button:hover {
+  background: #ffffff0b;
+}
+.list button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.list i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, currentColor, #242839);
+}
+.list span {
+  margin-left: auto;
+  font: 12px monospace;
+  color: #bbc5d2;
+}
+.catalog a:hover {
+  color: white;
+}
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 49% 51%;
+    height: 92dvh;
+  }
+  .scene,
+  .catalog {
+    padding: 16px;
+  }
+  .scene header {
+    width: 100%;
+    text-align: left;
+  }
+  .scene header span {
+    font-size: 9px;
+  }
+  .scene h2 {
+    margin: 4px 0;
+  }
+  .caption {
+    min-height: 42px;
+    margin: 6px 0;
+    font-size: 12px;
+  }
+  .caption strong {
+    font-size: 19px;
+    margin-bottom: 2px;
+  }
+  .catalog {
+    gap: 9px;
+    border-left: none;
+    border-top: 1px solid #ffffff20;
+  }
+  .catalog h3 {
+    display: none;
+  }
+  .list button {
+    padding: 12px;
+  }
+}
+@media (max-height: 500px) {
+  .layout {
+    min-height: 420px;
+  }
+  .dialog {
+    max-height: 94dvh;
+  }
+  .scene,
+  .catalog {
+    padding: 14px;
+  }
+}
+
+.dot {
+  cursor: pointer;
+}
+.dot:hover circle:last-child {
+  fill: var(--accent);
+  opacity: 1;
+}
